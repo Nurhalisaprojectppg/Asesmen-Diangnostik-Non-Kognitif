@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenali Dirimu — Asesmen Diagnostik Non-Kognitif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#14132B;
+    --bg-deep2:#221F4B;
+    --card:#FFFFFF;
+    --card-soft:#F3F1FE;
+    --ink:#1B1A2E;
+    --ink-soft:#63607E;
+    --line:#E6E2FA;
+    --amber:#FFB74A;
+    --teal:#2FD9C4;
+    --coral:#FF6F61;
+    --violet:#7C6CF0;
+    --violet-deep:#5B4BD6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(124,108,240,0.35), transparent 60%),
+      radial-gradient(700px 500px at 110% 10%, rgba(47,217,196,0.20), transparent 55%),
+      linear-gradient(160deg,var(--bg-deep),var(--bg-deep2));
+    background-attachment:fixed;
+  }
+  h1,h2,h3,.display{font-family:'Sora',sans-serif;}
+  .screen{display:none; padding:28px 16px; min-height:100vh; align-items:center; justify-content:center; flex-direction:column;}
+  .screen.active{display:flex;}
+  .container{
+    width:100%;
+    max-width:520px;
+    background:var(--card);
+    border-radius:26px;
+    padding:34px 28px;
+    box-shadow:0 30px 60px rgba(10,8,40,0.35), 0 2px 0 rgba(255,255,255,0.6) inset;
+    position:relative;
+  }
+
+  /* ---------- HERO ---------- */
+  .logo-mark{
+    width:56px; height:56px; border-radius:16px;
+    background:linear-gradient(135deg,var(--violet),var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family:'Sora',sans-serif; font-weight:800; font-size:1.5rem;
+    margin:0 auto 18px;
+    box-shadow:0 10px 22px rgba(124,108,240,0.45);
+  }
+  .eyebrow{
+    text-align:center;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--violet-deep);
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  h1.title{
+    font-size:2rem;
+    text-align:center;
+    margin:0 0 10px;
+    color:var(--ink);
+    font-weight:800;
+    letter-spacing:-0.02em;
+  }
+  .subtitle{
+    text-align:center;
+    font-size:0.98rem;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+    line-height:1.6;
+  }
+  .chip-row{
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:26px;
+  }
+  .chip{
+    background:var(--card-soft);
+    color:var(--violet-deep);
+    border:1px solid var(--line);
+    padding:7px 13px;
+    border-radius:100px;
+    font-size:0.8rem;
+    font-weight:600;
+  }
+  .btn{
+    display:block;
+    width:100%;
+    border:none;
+    border-radius:16px;
+    padding:16px 24px;
+    font-family:'Sora',sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,var(--violet),var(--violet-deep));
+    box-shadow:0 10px 24px rgba(91,75,214,0.35);
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .btn:hover{transform:translateY(-1px); box-shadow:0 14px 28px rgba(91,75,214,0.42);}
+  .btn:active{transform:translateY(1px);}
+  .btn.ghost{
+    background:var(--card-soft);
+    color:var(--violet-deep);
+    box-shadow:none;
+    border:1px solid var(--line);
+  }
+  .btn.small{padding:12px 18px; font-size:0.9rem;}
+  .btn-row{display:flex; gap:10px;}
+  .btn-row .btn{flex:1;}
+  .btn:disabled{opacity:0.6; cursor:not-allowed; transform:none;}
+
+  /* ---------- FORM ---------- */
+  label{
+    display:block;
+    font-weight:600;
+    font-size:0.85rem;
+    margin:16px 0 6px;
+    color:var(--ink);
+  }
+  label .opt{color:var(--ink-soft); font-weight:400;}
+  input[type="text"]{
+    width:100%;
+    padding:13px 14px;
+    border-radius:12px;
+    border:1.5px solid var(--line);
+    font-size:0.96rem;
+    outline:none;
+    font-family:'Inter',sans-serif;
+    background:var(--card-soft);
+    color:var(--ink);
+  }
+  input[type="text"]:focus{border-color:var(--violet);}
+  .field-hint{font-size:0.78rem; color:var(--ink-soft); margin-top:4px;}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-top{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .kategori-tag{
+    font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--violet-deep); background:var(--card-soft);
+    padding:5px 11px; border-radius:100px; border:1px solid var(--line);
+  }
+  .question-counter{
+    font-size:0.8rem; font-weight:600; color:var(--ink-soft);
+  }
+  .progress-wrap{
+    background:var(--card-soft);
+    border-radius:20px;
+    height:8px;
+    width:100%;
+    margin-bottom:22px;
+    overflow:hidden;
+  }
+  .progress-bar{
+    height:100%;
+    background:linear-gradient(90deg,var(--teal),var(--violet));
+    width:0%;
+    transition:width .35s ease;
+    border-radius:20px;
+  }
+  .situation-card{
+    background:var(--card-soft);
+    border-radius:16px;
+    padding:14px 16px;
+    margin-bottom:16px;
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    border-left:4px solid var(--violet);
+    line-height:1.5;
+  }
+  .question-text{
+    font-size:1.12rem;
+    font-weight:700;
+    margin-bottom:18px;
+    color:var(--ink);
+    line-height:1.4;
+    font-family:'Sora',sans-serif;
+  }
+  .option-btn{
+    display:flex;
+    align-items:center;
+    width:100%;
+    text-align:left;
+    background:#fff;
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    font-size:0.94rem;
+    cursor:pointer;
+    transition:all .12s ease;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+  }
+  .option-btn:hover{border-color:var(--violet); background:var(--card-soft);}
+  .option-letter{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; flex-shrink:0;
+    border-radius:8px;
+    background:var(--card-soft);
+    color:var(--violet-deep);
+    font-weight:700; font-size:0.82rem;
+    margin-right:12px;
+    border:1px solid var(--line);
+  }
+  .option-text{flex:1;}
+
+  /* checklist */
+  .check-item{
+    display:flex; align-items:center; width:100%;
+    background:#fff; border:1.5px solid var(--line); border-radius:14px;
+    padding:13px 16px; margin-bottom:9px; cursor:pointer; font-size:0.92rem;
+  }
+  .check-item.checked{border-color:var(--teal); background:#EFFDFB;}
+  .check-box{
+    width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line);
+    margin-right:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:0.75rem; color:#fff; font-weight:700;
+  }
+  .check-item.checked .check-box{background:var(--teal); border-color:var(--teal);}
+
+  /* scale */
+  .scale-row{display:flex; gap:8px; margin-bottom:10px;}
+  .scale-btn{
+    flex:1; padding:14px 4px; border-radius:12px; border:1.5px solid var(--line);
+    background:#fff; text-align:center; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif;
+    color:var(--ink);
+  }
+  .scale-btn:hover{border-color:var(--violet); background:var(--card-soft);}
+  .scale-labels{display:flex; justify-content:space-between; font-size:0.74rem; color:var(--ink-soft); margin-bottom:16px;}
+
+  /* text input */
+  textarea{
+    width:100%; min-height:110px; border-radius:14px; border:1.5px solid var(--line);
+    padding:14px; font-family:'Inter',sans-serif; font-size:0.94rem; resize:vertical;
+    background:var(--card-soft); color:var(--ink); outline:none;
+  }
+  textarea:focus{border-color:var(--violet);}
+
+  /* ---------- RESULTS ---------- */
+  .profile-card{
+    background:linear-gradient(135deg,var(--violet),var(--violet-deep));
+    border-radius:20px;
+    padding:22px 20px;
+    color:#fff;
+    margin-bottom:18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .profile-card::after{
+    content:"";
+    position:absolute; right:-40px; top:-40px; width:140px; height:140px;
+    border-radius:50%; background:rgba(255,255,255,0.10);
+  }
+  .profile-top{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+  .avatar{
+    width:52px; height:52px; border-radius:14px; background:rgba(255,255,255,0.18);
+    display:flex; align-items:center; justify-content:center; font-family:'Sora',sans-serif;
+    font-weight:800; font-size:1.3rem; flex-shrink:0;
+  }
+  .profile-name{font-family:'Sora',sans-serif; font-weight:700; font-size:1.15rem;}
+  .profile-sub{font-size:0.82rem; opacity:0.85;}
+  .profile-meta{display:flex; flex-wrap:wrap; gap:8px; font-size:0.78rem;}
+  .profile-meta span{background:rgba(255,255,255,0.14); padding:4px 10px; border-radius:100px;}
+
+  .section-block{
+    background:var(--card-soft);
+    border-radius:16px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .section-block h3{
+    margin:0 0 10px;
+    color:var(--ink);
+    font-size:0.98rem;
+    font-family:'Sora',sans-serif;
+    display:flex; align-items:center; gap:8px;
+  }
+  .badge{
+    display:inline-block;
+    padding:5px 13px;
+    border-radius:100px;
+    font-weight:700;
+    color:#fff;
+    font-size:0.82rem;
+  }
+  .badge.visual{background:#3D8BFF;}
+  .badge.auditori{background:#2EC4B6;}
+  .badge.kinestetik{background:#FF6F61;}
+
+  .trait-row{margin-bottom:12px;}
+  .trait-row:last-child{margin-bottom:0;}
+  .trait-label{
+    display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;
+    margin-bottom:5px; color:var(--ink);
+  }
+  .trait-level{font-weight:700;}
+  .trait-level.baik{color:#1B9C7C;}
+  .trait-level.cukup{color:#C88A12;}
+  .trait-level.bimbingan{color:#D5473B;}
+  .trait-bar-wrap{background:#E4E0FB; border-radius:20px; height:9px; overflow:hidden;}
+  .trait-bar{height:100%; border-radius:20px; background:linear-gradient(90deg,var(--teal),var(--violet));}
+
+  .tag-list{display:flex; flex-wrap:wrap; gap:7px;}
+  .tag{background:#fff; border:1px solid var(--line); border-radius:100px; padding:5px 12px; font-size:0.8rem; color:var(--ink-soft);}
+
+  .quote-block{
+    background:#fff; border-left:4px solid var(--amber); border-radius:12px;
+    padding:11px 14px; margin-bottom:9px; font-size:0.88rem; color:var(--ink); line-height:1.5;
+  }
+  .quote-block .q-label{display:block; font-size:0.72rem; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;}
+
+  .rekom-list{padding-left:0; margin:0; list-style:none;}
+  .rekom-list li{
+    display:flex; gap:10px; margin-bottom:10px; font-size:0.9rem; line-height:1.5; color:var(--ink);
+  }
+  .rekom-list li::before{
+    content:"→"; color:var(--violet-deep); font-weight:700; flex-shrink:0;
+  }
+
+  .konsistensi-ul{list-style:none; margin:0; padding:0;}
+  .konsistensi-ul li{
+    display:flex; align-items:center; gap:8px; font-size:0.86rem; margin-bottom:8px; color:var(--ink);
+  }
+  .status-dot{width:9px; height:9px; border-radius:50%; flex-shrink:0;}
+  .status-dot.ok{background:#1B9C7C;}
+  .status-dot.warn{background:#D5473B;}
+
+  .disclaimer{
+    background:#FFF3EC;
+    border-left:4px solid var(--coral);
+    border-radius:14px;
+    padding:13px 16px;
+    font-size:0.82rem;
+    color:#7A3B2E;
+    margin-top:14px;
+    line-height:1.55;
+  }
+  .footer-note{
+    text-align:center;
+    font-size:0.75rem;
+    color:rgba(255,255,255,0.6);
+    margin-top:16px;
+  }
+
+  /* ---------- SYNC STATUS ---------- */
+  .sync-status{
+    display:flex; align-items:center; gap:8px;
+    font-size:0.8rem; font-weight:600; border-radius:12px;
+    padding:10px 14px; margin-bottom:14px;
+  }
+  .sync-status.sending{background:#EEF0FF; color:var(--violet-deep);}
+  .sync-status.success{background:#E7FBF5; color:#1B9C7C;}
+  .sync-status.error{background:#FFF0EE; color:#C24A3B;}
+  .sync-dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+  .sync-status.sending .sync-dot{background:var(--violet-deep); animation:pulse 1s infinite;}
+  .sync-status.success .sync-dot{background:#1B9C7C;}
+  .sync-status.error .sync-dot{background:#C24A3B;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  @media print{
+    body{background:#fff;}
+    .no-print{display:none !important;}
+    .container{box-shadow:none; max-width:100%;}
+  }
+  @media (max-width:480px){
+    h1.title{font-size:1.55rem;}
+    .container{padding:26px 18px;}
+    .question-text{font-size:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<div class="screen active" id="screen-awal">
+  <div class="container">
+    <div class="logo-mark">KD</div>
+    <div class="eyebrow">Asesmen Diagnostik Non-Kognitif</div>
+    <h1 class="title">Kenali Dirimu</h1>
+    <p class="subtitle">
+      Sebuah perjalanan singkat untuk memahami cara belajarmu, perasaanmu, dan caramu menghadapi tantangan sehari-hari — dirancang khusus untuk siswa kelas 6.
+    </p>
+    <div class="chip-row">
+      <span class="chip">Gaya Belajar</span>
+      <span class="chip">Sosial-Emosional</span>
+      <span class="chip">Minat & Refleksi</span>
+    </div>
+    <button class="btn" onclick="goTo('screen-identitas')">Mulai Sekarang</button>
+  </div>
+</div>
+
+<!-- ================= FORM IDENTITAS ================= -->
+<div class="screen" id="screen-identitas">
+  <div class="container">
+    <div class="eyebrow">Langkah 1 dari 2</div>
+    <h1 class="title" style="font-size:1.5rem;">Kenalan Dulu, Yuk</h1>
+    <p class="subtitle" style="margin-bottom:6px;">Isi data berikut sebelum memulai asesmen.</p>
+
+    <label for="nama-siswa">Nama Lengkap</label>
+    <input type="text" id="nama-siswa" placeholder="Contoh: Andi Saputra">
+
+    <label for="sekolah">Sekolah</label>
+    <input type="text" id="sekolah" placeholder="Contoh: SD Inpres Bumi Sagu">
+
+    <label for="kelas">Kelas</label>
+    <input type="text" id="kelas" placeholder="Contoh: 6A">
+
+    <label for="guru">Nama Wali Kelas / Guru</label>
+    <input type="text" id="guru" placeholder="Contoh: Ibu Sin Dinayanti Laudea, S.Pd.">
+
+    <label for="hobi">Hobi <span class="opt">(opsional)</span></label>
+    <input type="text" id="hobi" placeholder="Contoh: Bermain sepak bola">
+
+    <button class="btn secondary" style="margin-top:18px; background:linear-gradient(135deg,var(--teal),#1BA89A);" onclick="mulaiKuis()">Lanjut ke Asesmen</button>
+  </div>
+</div>
+
+<!-- ================= KUIS ================= -->
+<div class="screen" id="screen-kuis">
+  <div class="container">
+    <div class="quiz-top">
+      <span class="kategori-tag" id="kategori-tag">Gaya Belajar</span>
+      <span class="question-counter" id="question-counter">1 / 35</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="situation-card" id="situation-card" style="display:none;"></div>
+    <div class="question-text" id="question-text"></div>
+    <div id="options-container"></div>
+    <button class="btn no-print" id="lanjut-btn" style="display:none; margin-top:6px;" onclick="konfirmasiJawaban()">Lanjut</button>
+  </div>
+</div>
+
+<!-- ================= HASIL ================= -->
+<div class="screen" id="screen-hasil">
+  <div class="container" id="hasil-container" style="max-width:560px;">
+    <div class="eyebrow">Hasil Asesmen</div>
+    <h1 class="title" style="font-size:1.6rem; margin-bottom:16px;">Profil Diri Siswa</h1>
+
+    <div class="sync-status no-print" id="sync-status" style="display:none;">
+      <span class="sync-dot"></span>
+      <span id="sync-status-text">Mengirim data ke database guru...</span>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="avatar" id="avatar-initial">?</div>
+        <div>
+          <div class="profile-name" id="hasil-nama">-</div>
+          <div class="profile-sub" id="hasil-sub">-</div>
+        </div>
+      </div>
+      <div class="profile-meta">
+        <span id="hasil-guru">Guru: -</span>
+        <span id="hasil-hobi" style="display:none;">Hobi: -</span>
+        <span id="hasil-tanggal">-</span>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>Gaya Belajar Dominan</h3>
+      <p id="hasil-gaya" style="margin:0 0 10px;"></p>
+      <div id="gaya-mini-bars"></div>
+    </div>
+
+    <div class="section-block">
+      <h3>Profil Sosial-Emosional</h3>
+      <div id="trait-bars"></div>
+    </div>
+
+    <div class="section-block">
+      <h3>Kemandirian Belajar</h3>
+      <p id="hasil-kebutuhan" style="margin:0;"></p>
+    </div>
+
+    <div class="section-block" id="minat-section">
+      <h3>Minat & Kegiatan yang Disukai</h3>
+      <div class="tag-list" id="minat-tags"></div>
+    </div>
+
+    <div class="section-block" id="refleksi-section">
+      <h3>Refleksi Pribadi Siswa</h3>
+      <div id="refleksi-list"></div>
+    </div>
+
+    <div class="section-block" id="konsistensi-section">
+      <h3>Cek Konsistensi Jawaban</h3>
+      <p style="font-size:0.82rem; color:var(--ink-soft); margin:0 0 10px;">Membandingkan jawaban siswa pada soal serupa yang ditanyakan dengan cara berbeda, untuk mendeteksi kemungkinan jawaban asal-asalan.</p>
+      <ul class="konsistensi-ul" id="konsistensi-ul"></ul>
+    </div>
+
+    <div class="section-block">
+      <h3>Rekomendasi untuk Guru</h3>
+      <ul class="rekom-list" id="rekom-ul"></ul>
+    </div>
+
+    <div class="disclaimer" id="disclaimer-box">
+      <b>Catatan Metodologis:</b> Hasil ini merupakan alat skrining awal berbasis laporan diri (self-report) siswa, bukan diagnosis final. Untuk akurasi lebih baik, kombinasikan dengan observasi kelas langsung selama beberapa hari, wawancara singkat, dan konfirmasi ulang secara berkala.
+    </div>
+
+    <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+      <button class="btn small" style="flex:1; background:linear-gradient(135deg,var(--amber),#E09B2C);" onclick="window.print()">Cetak Hasil</button>
+      <button class="btn ghost small" style="flex:1;" onclick="ulangiAsesmen()">Asesmen Baru</button>
+    </div>
+    <p class="footer-note no-print" style="color:var(--ink-soft);">Hasil tersimpan otomatis di perangkat ini, dan dikirim ke database guru bila terhubung ke internet.</p>
+  </div>
+</div>
+
+<script>
+/* ========================================================================
+   KONFIGURASI GOOGLE SHEETS
+   Tempel URL Web App Apps Script Anda di bawah ini (lihat panduan setup).
+   Contoh: "https://script.google.com/macros/s/AKfycbx.../exec"
+   ======================================================================== */
+const GOOGLE_SHEET_WEBAPP_URL = "PASTE_URL_WEB_APP_ANDA_DI_SINI";
+
+/* ================== BANK SOAL ================== */
+const questionBank = [
+  /* ---------- GAYA BELAJAR (6, mc) ---------- */
+  {kind:'mc', kategori:'Gaya Belajar', situasi:'Kelompokmu mendapat tugas riset tentang perubahan iklim untuk dipresentasikan minggu depan.', pertanyaan:'Saat mengumpulkan informasi untuk tugas, cara yang paling membantu saya adalah...',
+    options:[
+      {text:'Melihat infografis, grafik, atau video', type:'visual'},
+      {text:'Mendengarkan penjelasan teman atau guru', type:'auditori'},
+      {text:'Langsung mencoba membuat model atau praktik', type:'kinestetik'}
+    ]},
+  {kind:'mc', kategori:'Gaya Belajar', situasi:'Guru menjelaskan rumus pecahan dengan cara yang berbeda dari biasanya.', pertanyaan:'Saya paling cepat memahami rumus baru jika...',
+    options:[
+      {text:'Ada contoh soal dan skema langkah yang tertulis', type:'visual'},
+      {text:'Mendengar penjelasan lisan langkah demi langkah', type:'auditori'},
+      {text:'Saya coba kerjakan sendiri sambil dibimbing', type:'kinestetik'}
+    ]},
+  {kind:'mc', kategori:'Gaya Belajar', situasi:'Kamu sedang menyiapkan presentasi hasil pengamatan lingkungan sekolah.', pertanyaan:'Saat menyiapkan presentasi, saya lebih nyaman...',
+    options:[
+      {text:'Membuat slide atau poster dengan gambar dan warna', type:'visual'},
+      {text:'Berlatih berbicara dan menghafal dengan suara keras', type:'auditori'},
+      {text:'Membuat alat peraga atau contoh nyata', type:'kinestetik'}
+    ]},
+  {kind:'mc', kategori:'Gaya Belajar', situasi:'Minggu ini ada ulangan harian IPA tentang sistem pencernaan.', pertanyaan:'Cara belajar yang paling efektif untuk saya...',
+    options:[
+      {text:'Membaca catatan dan melihat diagram organ tubuh', type:'visual'},
+      {text:'Mendengarkan penjelasan ulang dari teman atau rekaman', type:'auditori'},
+      {text:'Membuat model sederhana atau memperagakannya', type:'kinestetik'}
+    ]},
+  {kind:'mc', kategori:'Gaya Belajar', situasi:'Wali kelas mengajak diskusi tentang rencana melanjutkan ke SMP.', pertanyaan:'Saya paling suka jika materi tentang rencana masa depan disampaikan dengan...',
+    options:[
+      {text:'Poster atau peta pikiran (mind map)', type:'visual'},
+      {text:'Cerita pengalaman dari kakak kelas', type:'auditori'},
+      {text:'Kegiatan simulasi atau kunjungan langsung', type:'kinestetik'}
+    ]},
+  {kind:'mc', kategori:'Gaya Belajar', situasi:'Ada tugas menulis laporan setelah kunjungan ke museum.', pertanyaan:'Saya lebih mudah menyusun laporan jika sebelumnya saya...',
+    options:[
+      {text:'Melihat foto atau catatan visual selama kunjungan', type:'visual'},
+      {text:'Menceritakan ulang pengalaman secara lisan dulu', type:'auditori'},
+      {text:'Langsung menuliskan sambil mengingat yang saya lakukan', type:'kinestetik'}
+    ]},
+
+  /* ---------- EMPATI (4 mc + 1 cek) ---------- */
+  {kind:'mc', id:'emp_anchor', kategori:'Empati', situasi:'Salah satu temanmu terlihat murung karena nilai ulangannya turun drastis.', pertanyaan:'Saat melihat hal itu, saya biasanya...',
+    options:[
+      {text:'Menghampiri dan menanyakan keadaannya', type:'empati', value:3},
+      {text:'Merasa kasihan tapi tidak tahu harus berbuat apa', type:'empati', value:2},
+      {text:'Tidak terlalu memedulikannya', type:'empati', value:1}
+    ]},
+  {kind:'mc', kategori:'Empati', situasi:'Di grup chat kelas, ada teman yang di-bully karena unggahannya di media sosial.', pertanyaan:'Ketika melihat hal ini, saya...',
+    options:[
+      {text:'Membela atau mengingatkan teman-teman agar berhenti', type:'empati', value:3},
+      {text:'Merasa tidak nyaman tapi memilih diam', type:'empati', value:2},
+      {text:'Ikut menertawakan karena dianggap wajar', type:'empati', value:1}
+    ]},
+  {kind:'mc', kategori:'Empati', situasi:'Teman sebangkumu kesulitan memahami pelajaran matematika yang sudah kamu kuasai.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Menawarkan diri untuk membantu menjelaskan ulang', type:'empati', value:3},
+      {text:'Ingin membantu tapi ragu untuk memulai', type:'empati', value:2},
+      {text:'Membiarkannya karena bukan tanggung jawab saya', type:'empati', value:1}
+    ]},
+  {kind:'mc', kategori:'Empati', situasi:'Ada siswa pindahan baru yang belum punya teman dekat di kelas.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Mengajaknya berkenalan dan mengobrol', type:'empati', value:3},
+      {text:'Memperhatikan tapi ragu untuk mendekat', type:'empati', value:2},
+      {text:'Membiarkannya karena tidak terlalu kenal', type:'empati', value:1}
+    ]},
+
+  /* ---------- KERJA SAMA (4 mc + 1 cek) ---------- */
+  {kind:'mc', id:'kj_anchor', kategori:'Kerja Sama', situasi:'Kelompokmu mendapat proyek membuat video edukasi tentang menjaga lingkungan.', pertanyaan:'Saat mengerjakan proyek kelompok, saya biasanya...',
+    options:[
+      {text:'Aktif mengajak diskusi dan membagi tugas secara adil', type:'kerjasama', value:3},
+      {text:'Mengikuti saja arahan teman tanpa banyak usul', type:'kerjasama', value:2},
+      {text:'Lebih memilih mengerjakan bagian sendiri tanpa koordinasi', type:'kerjasama', value:1}
+    ]},
+  {kind:'mc', kategori:'Kerja Sama', situasi:'Ada anggota kelompok yang idenya berbeda denganmu soal tema proyek.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Mendengarkan idenya dan mencari solusi bersama', type:'kerjasama', value:3},
+      {text:'Mengalah tanpa menyampaikan pendapat saya', type:'kerjasama', value:2},
+      {text:'Bersikeras dengan ide saya sendiri', type:'kerjasama', value:1}
+    ]},
+  {kind:'mc', kategori:'Kerja Sama', situasi:'Salah satu anggota kelompok belum menyelesaikan bagiannya tepat waktu.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Mengingatkan dengan baik dan menawarkan bantuan', type:'kerjasama', value:3},
+      {text:'Diam saja dan berharap ia menyelesaikannya sendiri', type:'kerjasama', value:2},
+      {text:'Marah dan menyalahkannya di depan kelompok', type:'kerjasama', value:1}
+    ]},
+  {kind:'mc', kategori:'Kerja Sama', situasi:'Kelas dibagi menjadi beberapa tim untuk lomba cerdas cermat antarkelas.', pertanyaan:'Saat menjadi bagian dari tim, saya...',
+    options:[
+      {text:'Mendukung dan memberi semangat teman satu tim', type:'kerjasama', value:3},
+      {text:'Fokus pada bagian saya sendiri tanpa banyak komunikasi', type:'kerjasama', value:2},
+      {text:'Menyalahkan tim jika hasilnya kurang memuaskan', type:'kerjasama', value:1}
+    ]},
+
+  /* ---------- PERCAYA DIRI (3 mc + 1 scale + 1 cek) ---------- */
+  {kind:'mc', id:'pd_anchor', kategori:'Percaya Diri', situasi:'Guru meminta perwakilan kelas untuk presentasi hasil proyek di depan seluruh sekolah.', pertanyaan:'Jika saya diminta menjadi perwakilan, saya...',
+    options:[
+      {text:'Bersedia dan merasa yakin bisa melakukannya', type:'percayadiri', value:3},
+      {text:'Bersedia tapi merasa sangat gugup', type:'percayadiri', value:2},
+      {text:'Menolak karena takut tampil di depan umum', type:'percayadiri', value:1}
+    ]},
+  {kind:'scale', kategori:'Percaya Diri', situasi:'Kamu diminta menyampaikan pendapat saat diskusi kelas tentang tata tertib sekolah.', pertanyaan:'Seberapa nyaman kamu berbicara menyampaikan pendapat di depan teman-teman?', type:'percayadiri', lowLabel:'Sangat tidak nyaman', highLabel:'Sangat nyaman'},
+  {kind:'mc', kategori:'Percaya Diri', situasi:'Ada lomba pidato yang mewakili sekolah tingkat kecamatan.', pertanyaan:'Jika ditawari mengikuti lomba tersebut, saya...',
+    options:[
+      {text:'Bersedia mencoba walau belum berpengalaman', type:'percayadiri', value:3},
+      {text:'Mau ikut tapi perlu dibujuk dulu', type:'percayadiri', value:2},
+      {text:'Menolak karena takut gagal', type:'percayadiri', value:1}
+    ]},
+  {kind:'mc', kategori:'Percaya Diri', situasi:'Guru meminta kamu menjelaskan hasil eksperimen sains kepada kelas lain.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Menjelaskan dengan yakin walau ada bagian yang belum saya kuasai penuh', type:'percayadiri', value:3},
+      {text:'Menjelaskan tapi dengan suara pelan dan ragu', type:'percayadiri', value:2},
+      {text:'Meminta teman lain yang menjelaskan', type:'percayadiri', value:1}
+    ]},
+
+  /* ---------- PENGELOLAAN EMOSI (4 mc + 1 cek) ---------- */
+  {kind:'mc', id:'em_anchor', kategori:'Pengelolaan Emosi', situasi:'Timmu kalah dalam final lomba cerdas cermat setelah latihan berminggu-minggu.', pertanyaan:'Saat mengalami kekalahan itu, saya...',
+    options:[
+      {text:'Menerima dengan lapang dada dan tetap semangat', type:'emosi', value:3},
+      {text:'Sedih tapi bisa tenang setelah beberapa saat', type:'emosi', value:2},
+      {text:'Marah atau kecewa berlarut-larut', type:'emosi', value:1}
+    ]},
+  {kind:'mc', kategori:'Pengelolaan Emosi', situasi:'Ada teman yang mengejek hasil karyamu di depan kelas.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Tetap tenang dan menanggapinya dengan baik-baik', type:'emosi', value:3},
+      {text:'Kesal tapi memilih diam', type:'emosi', value:2},
+      {text:'Langsung marah atau membalas dengan kasar', type:'emosi', value:1}
+    ]},
+  {kind:'mc', kategori:'Pengelolaan Emosi', situasi:'Nilai ujian tengah semester ternyata jauh dari harapan.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Menerimanya dan berusaha belajar lebih baik lagi', type:'emosi', value:3},
+      {text:'Kecewa tapi bisa menerima setelah dihibur', type:'emosi', value:2},
+      {text:'Menyalahkan soal ujian atau orang lain', type:'emosi', value:1}
+    ]},
+  {kind:'mc', kategori:'Pengelolaan Emosi', situasi:'Jadwal ujian praktik tiba-tiba diubah mendadak oleh sekolah.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Bisa menyesuaikan diri dengan tenang', type:'emosi', value:3},
+      {text:'Sedikit kesal tapi tetap mengikuti perubahan', type:'emosi', value:2},
+      {text:'Sangat marah dan menolak perubahan tersebut', type:'emosi', value:1}
+    ]},
+
+  /* ---------- KEMANDIRIAN BELAJAR (4 mc + 1 cek) ---------- */
+  {kind:'mc', id:'keb_anchor', kategori:'Kemandirian Belajar', situasi:'Guru memberi tugas proyek yang harus diselesaikan dalam satu minggu tanpa banyak arahan detail.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Mengatur sendiri rencana dan mengerjakannya tanpa diingatkan', type:'kebutuhan', value:3},
+      {text:'Perlu diingatkan sesekali oleh guru atau orang tua', type:'kebutuhan', value:2},
+      {text:'Perlu selalu diingatkan dan didampingi', type:'kebutuhan', value:1}
+    ]},
+  {kind:'mc', kategori:'Kemandirian Belajar', situasi:'Ada soal ulangan yang cukup sulit dan belum pernah kamu temui.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Mencoba beberapa cara sendiri sebelum bertanya', type:'kebutuhan', value:3},
+      {text:'Langsung bertanya ke teman atau guru', type:'kebutuhan', value:2},
+      {text:'Menyerah dan menunggu dijelaskan', type:'kebutuhan', value:1}
+    ]},
+  {kind:'mc', kategori:'Kemandirian Belajar', situasi:'Ada materi baru tentang statistik sederhana yang belum pernah diajarkan sebelumnya.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Cepat memahami hanya dengan penjelasan singkat', type:'kebutuhan', value:3},
+      {text:'Butuh penjelasan diulang lebih dari sekali', type:'kebutuhan', value:2},
+      {text:'Perlu dibimbing langkah demi langkah', type:'kebutuhan', value:1}
+    ]},
+  {kind:'mc', kategori:'Kemandirian Belajar', situasi:'Kamu harus menyiapkan sendiri alat dan bahan untuk praktik IPA besok.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Menyiapkan sendiri tanpa diminta', type:'kebutuhan', value:3},
+      {text:'Menyiapkannya setelah diingatkan', type:'kebutuhan', value:2},
+      {text:'Tidak menyiapkan kecuali didampingi', type:'kebutuhan', value:1}
+    ]},
+
+  /* ---------- SOAL CEK KONSISTENSI (5, tidak dihitung ke skor profil) ---------- */
+  {kind:'mc', kategori:'Empati', situasi:'Saat karyawisata kelas, ada teman yang tidak kebagian tempat duduk di dalam bus.', pertanyaan:'Ketika melihat teman kesulitan karena tidak kebagian sesuatu, saya biasanya...',
+    options:[
+      {text:'Menawarkan untuk berbagi tempat atau barang saya', type:'cekEmpati', value:3},
+      {text:'Merasa kasihan tapi memilih diam saja', type:'cekEmpati', value:2},
+      {text:'Tidak terlalu peduli', type:'cekEmpati', value:1}
+    ]},
+  {kind:'mc', kategori:'Kerja Sama', situasi:'Kelas membuat mading (majalah dinding) untuk perayaan hari kemerdekaan.', pertanyaan:'Saat mengerjakan mading bersama kelompok, saya...',
+    options:[
+      {text:'Ikut berdiskusi dan berbagi tugas secara merata', type:'cekKerjasama', value:3},
+      {text:'Mengikuti keputusan kelompok tanpa banyak usul', type:'cekKerjasama', value:2},
+      {text:'Mengerjakan bagian sendiri tanpa berkoordinasi', type:'cekKerjasama', value:1}
+    ]},
+  {kind:'mc', kategori:'Percaya Diri', situasi:'Wali kelas meminta salah satu siswa membacakan puisi karya sendiri di depan kelas.', pertanyaan:'Jika saya diminta membacakan karya saya sendiri, saya...',
+    options:[
+      {text:'Bersedia dan tampil dengan yakin', type:'cekPercayaDiri', value:3},
+      {text:'Bersedia tapi dengan perasaan cemas', type:'cekPercayaDiri', value:2},
+      {text:'Menolak karena tidak berani tampil', type:'cekPercayaDiri', value:1}
+    ]},
+  {kind:'mc', kategori:'Pengelolaan Emosi', situasi:'Saat bermain gim bersama teman, kamu kalah beberapa kali berturut-turut.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Tetap tenang dan mencoba lagi dengan semangat', type:'cekEmosi', value:3},
+      {text:'Kecewa namun masih bisa melanjutkan', type:'cekEmosi', value:2},
+      {text:'Langsung berhenti sambil marah', type:'cekEmosi', value:1}
+    ]},
+  {kind:'mc', kategori:'Kemandirian Belajar', situasi:'Ada tugas membuat peta konsep materi pelajaran yang harus diselesaikan sendiri di kelas.', pertanyaan:'Saya biasanya...',
+    options:[
+      {text:'Menyelesaikannya sendiri tanpa bantuan', type:'cekKebutuhan', value:3},
+      {text:'Sesekali bertanya bagian yang membingungkan', type:'cekKebutuhan', value:2},
+      {text:'Meminta didampingi guru dari awal sampai akhir', type:'cekKebutuhan', value:1}
+    ]},
+
+  /* ---------- CHECKLIST MINAT (1) ---------- */
+  {kind:'checklist', kategori:'Minat & Kegiatan', pertanyaan:'Pilih kegiatan yang paling kamu sukai di waktu luang. Boleh pilih lebih dari satu.', key:'minat', choices:[
+    'Membaca buku/komik','Bermain gim atau gadget','Berolahraga','Menggambar atau kerajinan tangan',
+    'Bermain alat musik atau menyanyi','Berkumpul dan mengobrol dengan teman','Menonton video atau film',
+    'Membantu pekerjaan di rumah','Menulis cerita atau puisi','Bereksperimen dan mengutak-atik sesuatu'
+  ]},
+
+  /* ---------- REFLEKSI TERTULIS (3) ---------- */
+  {kind:'text', kategori:'Refleksi Diri', pertanyaan:'Ceritakan satu hal yang membuatmu merasa bangga pada dirimu akhir-akhir ini.', key:'bangga', placeholder:'Tulis jawabanmu di sini...'},
+  {kind:'text', kategori:'Refleksi Diri', pertanyaan:'Jika ada satu kebiasaan yang ingin kamu perbaiki, apa itu dan kenapa?', key:'perbaiki', placeholder:'Tulis jawabanmu di sini...'},
+  {kind:'text', kategori:'Refleksi Diri', pertanyaan:'Apa cita-citamu, dan apa yang sudah kamu lakukan untuk mencapainya?', key:'citacita', placeholder:'Tulis jawabanmu di sini...'}
+];
+
+/* ================== STATE ================== */
+let questions = [];
+let currentQuestion = 0;
+let jawaban = [];
+let identitas = {};
+let refleksiJawaban = {};
+let minatJawaban = [];
+let tempChecklist = [];
+
+/* ================== UTIL ================== */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ================== MULAI ================== */
+function mulaiKuis(){
+  const nama = document.getElementById('nama-siswa').value.trim();
+  const sekolah = document.getElementById('sekolah').value.trim();
+  const kelas = document.getElementById('kelas').value.trim();
+  const guru = document.getElementById('guru').value.trim();
+  const hobi = document.getElementById('hobi').value.trim();
+
+  if(!nama || !kelas){
+    alert('Mohon isi minimal Nama Lengkap dan Kelas terlebih dahulu.');
+    return;
+  }
+  identitas = {nama, sekolah, kelas, guru, hobi};
+
+  questions = shuffle(questionBank).map(q => {
+    if(q.kind === 'mc') return {...q, options: shuffle(q.options)};
+    return q;
+  });
+
+  currentQuestion = 0;
+  jawaban = [];
+  refleksiJawaban = {};
+  minatJawaban = [];
+  goTo('screen-kuis');
+  tampilkanPertanyaan();
+}
+
+/* ================== RENDER PERTANYAAN ================== */
+function tampilkanPertanyaan(){
+  const q = questions[currentQuestion];
+  document.getElementById('question-counter').textContent = `${currentQuestion+1} / ${questions.length}`;
+  document.getElementById('progress-bar').style.width = `${((currentQuestion)/questions.length)*100}%`;
+  document.getElementById('kategori-tag').textContent = q.kategori;
+  document.getElementById('question-text').textContent = q.pertanyaan;
+
+  const sitCard = document.getElementById('situation-card');
+  if(q.situasi){
+    sitCard.style.display = 'block';
+    sitCard.textContent = q.situasi;
+  } else {
+    sitCard.style.display = 'none';
+  }
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  const lanjutBtn = document.getElementById('lanjut-btn');
+  lanjutBtn.style.display = 'none';
+
+  if(q.kind === 'mc'){
+    const huruf = ['A','B','C'];
+    q.options.forEach((opt, idx)=>{
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span class="option-letter">${huruf[idx]}</span><span class="option-text">${opt.text}</span>`;
+      btn.onclick = ()=> pilihMc(opt, q.id);
+      container.appendChild(btn);
+    });
+
+  } else if(q.kind === 'scale'){
+    const scaleWrap = document.createElement('div');
+    const row = document.createElement('div');
+    row.className = 'scale-row';
+    for(let n=1;n<=5;n++){
+      const b = document.createElement('button');
+      b.className = 'scale-btn';
+      b.textContent = n;
+      b.onclick = ()=> pilihScale(n, q.type);
+      row.appendChild(b);
+    }
+    const labels = document.createElement('div');
+    labels.className = 'scale-labels';
+    labels.innerHTML = `<span>${q.lowLabel}</span><span>${q.highLabel}</span>`;
+    scaleWrap.appendChild(row);
+    scaleWrap.appendChild(labels);
+    container.appendChild(scaleWrap);
+
+  } else if(q.kind === 'checklist'){
+    tempChecklist = [];
+    q.choices.forEach(choice=>{
+      const item = document.createElement('div');
+      item.className = 'check-item';
+      item.innerHTML = `<span class="check-box"></span><span>${choice}</span>`;
+      item.onclick = ()=>{
+        item.classList.toggle('checked');
+        const box = item.querySelector('.check-box');
+        if(item.classList.contains('checked')){
+          box.textContent = '✓';
+          tempChecklist.push(choice);
+        } else {
+          box.textContent = '';
+          tempChecklist = tempChecklist.filter(c=>c!==choice);
+        }
+      };
+      container.appendChild(item);
+    });
+    lanjutBtn.textContent = 'Lanjut';
+    lanjutBtn.style.display = 'block';
+
+  } else if(q.kind === 'text'){
+    const ta = document.createElement('textarea');
+    ta.id = 'text-input';
+    ta.placeholder = q.placeholder || 'Tulis jawabanmu di sini...';
+    container.appendChild(ta);
+    lanjutBtn.textContent = 'Lanjut';
+    lanjutBtn.style.display = 'block';
+  }
+}
+
+/* ================== HANDLER JAWABAN ================== */
+function pilihMc(opt, qId){
+  jawaban.push({...opt, qId: qId || null});
+  lanjutKePertanyaanBerikutnya();
+}
+function pilihScale(n, type){
+  let value;
+  if(n<=2) value = 1; else if(n===3) value = 2; else value = 3;
+  jawaban.push({type, value});
+  lanjutKePertanyaanBerikutnya();
+}
+function konfirmasiJawaban(){
+  const q = questions[currentQuestion];
+  if(q.kind === 'checklist'){
+    minatJawaban = tempChecklist.slice();
+  } else if(q.kind === 'text'){
+    const val = document.getElementById('text-input').value.trim();
+    refleksiJawaban[q.key] = val || '(tidak diisi)';
+  }
+  lanjutKePertanyaanBerikutnya();
+}
+function lanjutKePertanyaanBerikutnya(){
+  currentQuestion++;
+  if(currentQuestion < questions.length){
+    tampilkanPertanyaan();
+  } else {
+    document.getElementById('progress-bar').style.width = '100%';
+    prosesHasil();
+  }
+}
+
+/* ================== PENGOLAHAN HASIL ================== */
+function prosesHasil(){
+  const skor = {
+    visual:0, auditori:0, kinestetik:0,
+    empati:0, kerjasama:0, percayadiri:0, emosi:0,
+    kebutuhan:0
+  };
+
+  jawaban.forEach(j=>{
+    if(j.type === 'visual' || j.type === 'auditori' || j.type === 'kinestetik'){
+      skor[j.type]++;
+    } else if(j.type in skor){
+      skor[j.type] += j.value;
+    }
+  });
+
+  const anchorAnswers = {};
+  jawaban.forEach(j=>{ if(j.qId) anchorAnswers[j.qId] = j.value; });
+
+  const pairConfig = {
+    cekEmpati:      {anchorId:'emp_anchor', label:'Empati'},
+    cekKerjasama:   {anchorId:'kj_anchor',  label:'Kerja Sama'},
+    cekPercayaDiri: {anchorId:'pd_anchor',  label:'Percaya Diri'},
+    cekEmosi:       {anchorId:'em_anchor',  label:'Pengelolaan Emosi'},
+    cekKebutuhan:   {anchorId:'keb_anchor', label:'Kemandirian Belajar'}
+  };
+
+  const konsistensi = [];
+  Object.keys(pairConfig).forEach(cekType=>{
+    const cfg = pairConfig[cekType];
+    const cekJawaban = jawaban.find(j=>j.type === cekType);
+    const anchorValue = anchorAnswers[cfg.anchorId];
+    if(cekJawaban && anchorValue !== undefined){
+      const selisih = Math.abs(cekJawaban.value - anchorValue);
+      konsistensi.push({label: cfg.label, status: selisih <= 1 ? 'konsisten' : 'perlu-diperiksa'});
+    }
+  });
+
+  let gayaDominan = 'visual';
+  if(skor.auditori > skor[gayaDominan]) gayaDominan = 'auditori';
+  if(skor.kinestetik > skor[gayaDominan]) gayaDominan = 'kinestetik';
+
+  function levelTrait(skorTrait){
+    if(skorTrait >= 10) return 'Baik';
+    if(skorTrait >= 6) return 'Cukup';
+    return 'Perlu Bimbingan';
+  }
+  const levelEmpati = levelTrait(skor.empati);
+  const levelKerjasama = levelTrait(skor.kerjasama);
+  const levelPercayaDiri = levelTrait(skor.percayadiri);
+  const levelEmosi = levelTrait(skor.emosi);
+
+  let kebutuhanLabel, kebutuhanLevel;
+  if(skor.kebutuhan >= 10){
+    kebutuhanLabel = 'Mandiri — mampu belajar dan menyelesaikan tugas secara mandiri.';
+    kebutuhanLevel = 'Mandiri';
+  } else if(skor.kebutuhan >= 7){
+    kebutuhanLabel = 'Cukup Mandiri — sesekali membutuhkan arahan tambahan.';
+    kebutuhanLevel = 'Cukup Mandiri';
+  } else {
+    kebutuhanLabel = 'Membutuhkan Bimbingan — perlu pendampingan bertahap dari guru.';
+    kebutuhanLevel = 'Membutuhkan Bimbingan';
+  }
+
+  const hasilLengkap = {
+    identitas, tanggal: new Date().toLocaleDateString('id-ID'),
+    skor, gayaDominan, levelEmpati, levelKerjasama, levelPercayaDiri, levelEmosi,
+    kebutuhanLabel, kebutuhanLevel, konsistensi, minat: minatJawaban, refleksi: refleksiJawaban
+  };
+  localStorage.setItem('hasilAsesmenTerakhir', JSON.stringify(hasilLengkap));
+  tampilkanHasil(hasilLengkap);
+  kirimKeGoogleSheet(hasilLengkap);
+}
+
+/* ================== KIRIM KE GOOGLE SHEETS ================== */
+function tampilkanStatusSync(state, pesan){
+  const box = document.getElementById('sync-status');
+  const text = document.getElementById('sync-status-text');
+  box.style.display = 'flex';
+  box.className = 'sync-status no-print ' + state;
+  text.textContent = pesan;
+}
+
+function kirimKeGoogleSheet(h){
+  if(!GOOGLE_SHEET_WEBAPP_URL || GOOGLE_SHEET_WEBAPP_URL.indexOf('https://script.google.com/macros/s/AKfycbzIkVHXS7XHfmigDqRmWLC_oayybiJTGKe6_wKgVFyetNWxiU7mFp5tJhemwjLHbNbPJA/exec') !== -1){
+    // Belum dikonfigurasi — sembunyikan status, cukup simpan lokal (localStorage).
+    return;
+  }
+
+  const jumlahTidakKonsisten = (h.konsistensi || []).filter(k => k.status !== 'konsisten').length;
+
+  const payload = {
+    tanggal: h.tanggal,
+    nama: h.identitas.nama || '',
+    sekolah: h.identitas.sekolah || '',
+    kelas: h.identitas.kelas || '',
+    guru: h.identitas.guru || '',
+    hobi: h.identitas.hobi || '',
+    gayaBelajarDominan: h.gayaDominan,
+    skorVisual: h.skor.visual,
+    skorAuditori: h.skor.auditori,
+    skorKinestetik: h.skor.kinestetik,
+    levelEmpati: h.levelEmpati,
+    skorEmpati: h.skor.empati,
+    levelKerjaSama: h.levelKerjasama,
+    skorKerjaSama: h.skor.kerjasama,
+    levelPercayaDiri: h.levelPercayaDiri,
+    skorPercayaDiri: h.skor.percayadiri,
+    levelPengelolaanEmosi: h.levelEmosi,
+    skorPengelolaanEmosi: h.skor.emosi,
+    kemandirianBelajar: h.kebutuhanLevel,
+    skorKemandirian: h.skor.kebutuhan,
+    minat: (h.minat || []).join(', '),
+    refleksiBangga: (h.refleksi && h.refleksi.bangga) || '',
+    refleksiPerbaiki: (h.refleksi && h.refleksi.perbaiki) || '',
+    refleksiCitaCita: (h.refleksi && h.refleksi.citacita) || '',
+    jumlahAspekTidakKonsisten: jumlahTidakKonsisten,
+    waktuKirim: new Date().toISOString()
+  };
+
+  tampilkanStatusSync('sending', 'Mengirim data ke database guru...');
+
+  // mode 'no-cors' dipakai karena Apps Script Web App tidak mengembalikan
+  // header CORS yang bisa dibaca browser; ini tetap berhasil menyimpan
+  // data di sisi server meski responsnya tidak bisa dibaca di sini.
+  fetch(GOOGLE_SHEET_WEBAPP_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  })
+  .then(()=>{
+    tampilkanStatusSync('success', 'Data berhasil dikirim ke database guru ✓');
+  })
+  .catch((err)=>{
+    console.error('Gagal mengirim ke Google Sheet:', err);
+    tampilkanStatusSync('error', 'Gagal terkirim ke database guru. Hasil tetap tersimpan di perangkat ini — coba cetak atau ulangi saat koneksi tersedia.');
+  });
+}
+
+/* ================== RENDER HASIL ================== */
+function traitBarClass(level){
+  if(level === 'Baik') return 'baik';
+  if(level === 'Cukup') return 'cukup';
+  return 'bimbingan';
+}
+function traitBarWidth(skorTrait){
+  const pct = Math.max(0, Math.min(100, ((skorTrait-4)/8)*100));
+  return pct;
+}
+
+function tampilkanHasil(h){
+  document.getElementById('sync-status').style.display = 'none';
+
+  document.getElementById('hasil-nama').textContent = h.identitas.nama || '-';
+  document.getElementById('avatar-initial').textContent = (h.identitas.nama||'?').trim().charAt(0).toUpperCase() || '?';
+  document.getElementById('hasil-sub').textContent = `${h.identitas.sekolah || 'Sekolah -'} · Kelas ${h.identitas.kelas || '-'}`;
+  document.getElementById('hasil-guru').textContent = `Guru: ${h.identitas.guru || '-'}`;
+  document.getElementById('hasil-tanggal').textContent = h.tanggal;
+
+  const hobiSpan = document.getElementById('hasil-hobi');
+  if(h.identitas.hobi){
+    hobiSpan.style.display = 'inline-block';
+    hobiSpan.textContent = `Hobi: ${h.identitas.hobi}`;
+  } else {
+    hobiSpan.style.display = 'none';
+  }
+
+  const labelGaya = {visual:'Visual', auditori:'Auditori', kinestetik:'Kinestetik'};
+  document.getElementById('hasil-gaya').innerHTML =
+    `Gaya belajar dominan: <span class="badge ${h.gayaDominan}">${labelGaya[h.gayaDominan]}</span>`;
+
+  const total = h.skor.visual + h.skor.auditori + h.skor.kinestetik || 1;
+  const miniWrap = document.getElementById('gaya-mini-bars');
+  miniWrap.innerHTML = '';
+  [['Visual','visual','#3D8BFF'],['Auditori','auditori','#2EC4B6'],['Kinestetik','kinestetik','#FF6F61']].forEach(([label,key,color])=>{
+    const pct = Math.round((h.skor[key]/total)*100);
+    const row = document.createElement('div');
+    row.style.marginBottom = '8px';
+    row.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--ink-soft);margin-bottom:3px;"><span>${label}</span><span>${pct}%</span></div>
+      <div class="trait-bar-wrap"><div class="trait-bar" style="width:${pct}%; background:${color};"></div></div>`;
+    miniWrap.appendChild(row);
+  });
+
+  const traits = [
+    ['Empati', h.levelEmpati, h.skor.empati],
+    ['Kerja Sama', h.levelKerjasama, h.skor.kerjasama],
+    ['Percaya Diri', h.levelPercayaDiri, h.skor.percayadiri],
+    ['Pengelolaan Emosi', h.levelEmosi, h.skor.emosi]
+  ];
+  const traitWrap = document.getElementById('trait-bars');
+  traitWrap.innerHTML = '';
+  traits.forEach(([label, level, skorTrait])=>{
+    const cls = traitBarClass(level);
+    const w = traitBarWidth(skorTrait);
+    const row = document.createElement('div');
+    row.className = 'trait-row';
+    row.innerHTML = `<div class="trait-label"><span>${label}</span><span class="trait-level ${cls}">${level}</span></div>
+      <div class="trait-bar-wrap"><div class="trait-bar" style="width:${w}%;"></div></div>`;
+    traitWrap.appendChild(row);
+  });
+
+  document.getElementById('hasil-kebutuhan').textContent = h.kebutuhanLabel;
+
+  const minatWrap = document.getElementById('minat-tags');
+  minatWrap.innerHTML = '';
+  if(h.minat && h.minat.length){
+    h.minat.forEach(m=>{
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = m;
+      minatWrap.appendChild(tag);
+    });
+  } else {
+    minatWrap.innerHTML = '<span class="tag">Tidak ada minat yang dipilih</span>';
+  }
+
+  const refleksiWrap = document.getElementById('refleksi-list');
+  refleksiWrap.innerHTML = '';
+  const refleksiLabels = {
+    bangga: 'Hal yang membuat bangga',
+    perbaiki: 'Kebiasaan yang ingin diperbaiki',
+    citacita: 'Cita-cita dan usahanya'
+  };
+  Object.keys(refleksiLabels).forEach(key=>{
+    const val = (h.refleksi && h.refleksi[key]) ? h.refleksi[key] : '(tidak diisi)';
+    const block = document.createElement('div');
+    block.className = 'quote-block';
+    block.innerHTML = `<span class="q-label">${refleksiLabels[key]}</span>${val}`;
+    refleksiWrap.appendChild(block);
+  });
+
+  const konsistensiUl = document.getElementById('konsistensi-ul');
+  konsistensiUl.innerHTML = '';
+  let jumlahTidakKonsisten = 0;
+  (h.konsistensi || []).forEach(k=>{
+    const li = document.createElement('li');
+    if(k.status === 'konsisten'){
+      li.innerHTML = `<span class="status-dot ok"></span><b>${k.label}</b>: jawaban konsisten`;
+    } else {
+      li.innerHTML = `<span class="status-dot warn"></span><b>${k.label}</b>: jawaban kurang konsisten, disarankan diperiksa ulang`;
+      jumlahTidakKonsisten++;
+    }
+    konsistensiUl.appendChild(li);
+  });
+
+  const disclaimerBox = document.getElementById('disclaimer-box');
+  disclaimerBox.innerHTML = `<b>Catatan Metodologis:</b> Hasil ini merupakan alat skrining awal berbasis laporan diri (self-report) siswa, bukan diagnosis final. Untuk akurasi lebih baik, kombinasikan dengan observasi kelas langsung selama beberapa hari, wawancara singkat, dan konfirmasi ulang secara berkala.`;
+  if(jumlahTidakKonsisten >= 2){
+    disclaimerBox.innerHTML = `<b>Perhatian:</b> Ditemukan ${jumlahTidakKonsisten} aspek dengan pola jawaban kurang konsisten. Hasil profil di atas sebaiknya tidak dijadikan satu-satunya acuan — lakukan observasi ulang langsung terhadap siswa untuk mengonfirmasi.<br><br>` + disclaimerBox.innerHTML;
+  }
+
+  const rekomendasi = [];
+  if(h.gayaDominan === 'visual'){
+    rekomendasi.push('Gunakan media gambar, infografis, dan peta konsep untuk membantu pemahaman siswa.');
+  } else if(h.gayaDominan === 'auditori'){
+    rekomendasi.push('Gunakan penjelasan lisan, diskusi kelompok, dan cerita untuk membantu pemahaman siswa.');
+  } else {
+    rekomendasi.push('Berikan kesempatan praktik langsung dan kegiatan fisik dalam proses belajar.');
+  }
+  if(h.levelEmpati === 'Perlu Bimbingan'){
+    rekomendasi.push('Latih kepekaan sosial siswa melalui diskusi kasus dan bermain peran (role play).');
+  }
+  if(h.levelKerjasama === 'Perlu Bimbingan'){
+    rekomendasi.push('Berikan aktivitas kelompok kecil secara rutin untuk melatih komunikasi dan kerja sama.');
+  }
+  if(h.levelPercayaDiri === 'Perlu Bimbingan'){
+    rekomendasi.push('Berikan kesempatan tampil di depan kelompok kecil terlebih dahulu untuk membangun rasa percaya diri.');
+  }
+  if(h.levelEmosi === 'Perlu Bimbingan'){
+    rekomendasi.push('Ajarkan strategi mengelola emosi sederhana, misalnya menarik napas dan berbicara dengan tenang.');
+  }
+  if(h.kebutuhanLevel === 'Membutuhkan Bimbingan'){
+    rekomendasi.push('Berikan scaffolding melalui contoh, langkah kerja bertahap, dan pendampingan langsung dari guru.');
+  } else if(h.kebutuhanLevel === 'Cukup Mandiri'){
+    rekomendasi.push('Berikan pendampingan ringan di awal tugas, kemudian dilepas secara bertahap agar semakin mandiri.');
+  } else {
+    rekomendasi.push('Berikan tantangan belajar mandiri dan proyek eksploratif untuk mengembangkan potensi siswa.');
+  }
+
+  const ul = document.getElementById('rekom-ul');
+  ul.innerHTML = '';
+  rekomendasi.forEach(r=>{
+    const li = document.createElement('li');
+    li.textContent = r;
+    ul.appendChild(li);
+  });
+
+  goTo('screen-hasil');
+}
+
+function ulangiAsesmen(){
+  document.getElementById('nama-siswa').value='';
+  document.getElementById('sekolah').value='';
+  document.getElementById('kelas').value='';
+  document.getElementById('guru').value='';
+  document.getElementById('hobi').value='';
+  goTo('screen-awal');
+}
+</script>
+</body>
+</html>
